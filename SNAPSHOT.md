@@ -2,6 +2,8 @@
 
 Collection: `/home/user/fuxi-linux`, all seven top-level directories plus README.
 Public source base: `d972e0147b0fb6463256a6fa514d95e6416f4fa0`.
+Final source bundle: `91de1f206e7d725d5702dc3b43bd66b24976fb61` (main and HEAD,
+complete history). Its additional changes record the verified closeout backups.
 The collection was quiescent during each archive operation. Both tar commands
 exited 0. Post-creation `tar --compare --acls --xattrs` exited 0 for each archive,
 comparing archive contents against the original files before subsequent closeout
@@ -19,8 +21,14 @@ phone, followed by filesystem flush. The phone has approximately 66 GiB free aft
 the copies. Its backup directory is root-only and the separate passphrase is mode
 600. The host staging directory is owner-only.
 
-The private GitHub Release is still uploading. Until final server-side digest
-verification and publication, it must not be treated as a complete cloud backup.
+Restore smoke check: extracted `.git`, README and TASKS from the workspace archive
+into a separate private directory. `git fsck --full` exited 0 (only dangling
+objects), and HEAD matched the complete base revision above. This checks Git
+history recovery in addition to the full archive comparison and decompression.
+
+All 18 encrypted parts uploaded successfully. GitHub's server-side SHA256 digests
+matched the local manifest for every part. The completed release also includes
+the final public source bundle, recovery instructions and checksum manifests.
 
 Public Maintenance Checks run 43578576371 succeeded on the base commit. The local
 strict suite passed 349 script tests, 62 SuperTerm tests and 33 DSH runtime tests.

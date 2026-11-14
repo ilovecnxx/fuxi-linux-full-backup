@@ -13,10 +13,12 @@ def main():
     parser.add_argument("--tag", default="backup-20261114")
     parser.add_argument("--sums", type=Path, default=Path("SHA256SUMS"))
     args = parser.parse_args()
+    # Draft releases are not exposed through the REST lookup-by-tag endpoint.
     release = json.loads(subprocess.check_output(
-        ["gh", "api", f"repos/{args.repo}/releases/tags/{args.tag}"], text=True))
+        ["gh", "release", "view", args.tag, "--repo", args.repo,
+         "--json", "apiUrl,isDraft"], text=True))
     assets = json.loads(subprocess.check_output(
-        ["gh", "api", f"repos/{args.repo}/releases/{release['id']}/assets?per_page=100"],
+        ["gh", "api", release["apiUrl"] + "/assets?per_page=100"],
         text=True))
     by_name = {asset["name"]: asset for asset in assets}
     failed = False
@@ -35,7 +37,7 @@ def main():
         count += 1
     if not count:
         raise SystemExit("empty checksum manifest")
-    print(f"Checked {count} assets; draft={release['draft']}")
+    print(f"Checked {count} assets; draft={release['isDraft']}")
     raise SystemExit(1 if failed else 0)
 
 
