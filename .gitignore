@@ -1,0 +1,6 @@
+backup-passphrase.txt
+*.tar.zst
+*.gpg
+*.part-*
+final-main.bundle
+assets/
